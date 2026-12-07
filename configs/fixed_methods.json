@@ -1,0 +1,141 @@
+{
+  "evaluation": {
+    "num_bidders": 3,
+    "type_grid_points": 21,
+    "report_grid_points": 21,
+    "reserve": 0.0,
+    "type_prior": "iid_uniform_trapezoid",
+    "tie_rule": "uniform",
+    "deltas": [
+      0.001,
+      0.002,
+      0.003,
+      0.005,
+      0.0075,
+      0.01,
+      0.015,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ]
+  },
+  "mechanisms": [
+    "first_price",
+    "second_price",
+    "myerson",
+    "regretnet_seed00"
+  ],
+  "initialization": {
+    "random_marginals": 8,
+    "truth_constant_mix_weights": [
+      0.5
+    ],
+    "shade_factors": [
+      0,
+      0.25,
+      0.5,
+      0.6,
+      0.6666666666666666,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "shift_steps": [
+      -4,
+      -2,
+      -1,
+      1,
+      2,
+      4
+    ],
+    "pool_threshold_indices": [
+      4,
+      10,
+      16
+    ],
+    "asymmetric_mixes": [
+      0.05,
+      0.2,
+      0.5
+    ]
+  },
+  "search": {
+    "search_seed": 20261113,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "attempts_per_delta": 64,
+    "joint_step_sizes": [
+      0.0005,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.2
+    ],
+    "differential_weight": 0.5,
+    "restart_every_target_steps": 8,
+    "radii": [
+      0.0025,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "quadratic_penalties": [
+      2.0,
+      10.0,
+      50.0,
+      200.0
+    ],
+    "multipliers": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "temperature": 0.05,
+    "learning_rate": 0.05,
+    "initial_trust_fraction": 0.01,
+    "multiplier_step": 500.0,
+    "multiplier_cap": 100.0,
+    "tie_tolerance": 1e-10,
+    "qp_tolerance": 1e-09,
+    "qp_max_iterations": 200
+  },
+  "lp_method": "highs-ds",
+  "lp_attempts": [
+    {
+      "name": "scaled-full-highs-ds",
+      "method": "highs-ds",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": false,
+      "presolve": true
+    },
+    {
+      "name": "scaled-reduced-highs-ds",
+      "method": "highs-ds",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": true,
+      "presolve": true
+    },
+    {
+      "name": "scaled-reduced-highs-ipm",
+      "method": "highs-ipm",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": true,
+      "presolve": true
+    }
+  ],
+  "lp_feasibility_tolerance": 1e-10,
+  "lp_time_limit_seconds": 30,
+  "probability_tolerance": 1e-10,
+  "numerical_comparison_tolerance": 1e-08
+}

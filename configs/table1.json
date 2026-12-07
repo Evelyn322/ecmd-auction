@@ -1,0 +1,128 @@
+{
+  "mechanisms": [
+    "myerson",
+    "second_price"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "deltas": [
+    0.001,
+    0.005,
+    0.01,
+    0.025,
+    0.05
+  ],
+  "reference": "generated finite symmetric approximate equilibrium for first price; finite truthful for Myerson; grid-quantized truthful for frozen RegretNet",
+  "joint_step_sizes": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.0005,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.2,
+    0.5,
+    0.8
+  ],
+  "differential_weight": 0.5,
+  "lp_method": "highs-ds",
+  "lp_feasibility_tolerance": 1e-10,
+  "lp_time_limit_seconds": 30.0,
+  "probability_tolerance": 1e-10,
+  "numerical_comparison_tolerance": 1e-08,
+  "lp_attempts": [
+    {
+      "name": "scaled-full-highs-ds",
+      "method": "highs-ds",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": false
+    },
+    {
+      "name": "scaled-reduced-highs-ds",
+      "method": "highs-ds",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": true
+    },
+    {
+      "name": "scaled-reduced-highs-ipm",
+      "method": "highs-ipm",
+      "equality_scaling": "prior_mean",
+      "drop_redundant_column": true
+    }
+  ],
+  "cases": [
+    [
+      "first_price",
+      2
+    ],
+    [
+      "first_price",
+      3
+    ],
+    [
+      "first_price",
+      4
+    ],
+    [
+      "first_price",
+      5
+    ],
+    [
+      "first_price",
+      6
+    ],
+    [
+      "myerson",
+      2
+    ],
+    [
+      "myerson",
+      3
+    ],
+    [
+      "myerson",
+      4
+    ],
+    [
+      "myerson",
+      5
+    ],
+    [
+      "myerson",
+      6
+    ],
+    [
+      "regretnet_seed00",
+      3
+    ]
+  ],
+  "zero_repair_seconds": 90.0,
+  "zero_steps_per_cap": 14,
+  "zero_cap_fractions": [
+    0.5,
+    0.8,
+    1.0,
+    1.1
+  ],
+  "proposals_per_gate_batch": 128,
+  "min_batches": 3,
+  "max_batches": 6,
+  "stagnation_batches": 2,
+  "stagnation_percentage_points": 0.01,
+  "local_steps_per_gate_batch": 4,
+  "local_radii": [
+    0.0025,
+    0.01,
+    0.04,
+    0.12
+  ],
+  "max_sweeps": 16,
+  "block_improvement_tolerance": 1e-10,
+  "audit_tolerance": 1e-08,
+  "margin": 1e-12
+}
